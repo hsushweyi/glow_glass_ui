@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow Glass — Mobile UI & Dev Handover Master Guide</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--text);
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+
+    .pipeline-flow {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 16px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    ol, ul {
+      margin-bottom: 20px;
+      padding-left: 24px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 18px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: "Fira Code", Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 20px;
+      }
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Glow Glass — Mobile UI & Dev Handover Master Guide</h1>
+
+    <!-- 1. Executive Summary & Screen Architecture -->
+    <h2>1. Executive Summary & Screen Architecture</h2>
+    <div class="pipeline-flow">
+      Top App Bar &rarr; Brand Hero & Search &rarr; Category Filter Chips &rarr; 2-Column Product Grid &rarr; Floating Bottom Nav
+    </div>
+    <ol>
+      <li><strong>Top App Bar:</strong> Minimalist 3-slot header containing a left navigation drawer trigger (hamburger icon), centered brand wordmark (<code>Glow Glass</code>), and right notification bell trigger.</li>
+      <li><strong>Brand Hero & Search Trigger:</strong> Editorial two-line campaign heading (<em>"Glow Up with Maybeline"</em>) paired with a right-aligned search icon button.</li>
+      <li><strong>Category Filter Strip:</strong> Horizontal scrollable pill bar featuring an active high-contrast dark state (<code>All</code>) and dismissible light category chips (<code>Foundation &times;</code>, <code>Lipstick &times;</code>, <code>Mascara &times;</code>).</li>
+      <li><strong>2-Column Product Catalog Grid:</strong> Warm sand-toned product cards displaying centered title, brand/category metadata (<code>maybelline &middot; bronzer</code>), framed white product thumbnail, left-aligned price, and right-aligned circular quick-add CTA (<code>+</code>).</li>
+      <li><strong>Floating Pill Navigation Bar:</strong> Elevated, rounded dark dock pinned above the bottom viewport safe area housing four core destinations: Home, Wishlist, Cart/Bag, and Profile.</li>
+    </ol>
+
+    <!-- 2. SDLC & Sequence Diagram Alignment -->
+    <h2>2. SDLC & Sequence Diagram Alignment</h2>
+    <p>When implementing the <strong>Glow Glass Storefront</strong>, frontend engineers must synchronize component states with catalog, search, and cart API lifecycles:</p>
+    <pre><code>[User Action] ──► (Glow Glass UI) ──► [GET /products?category=all] ──► (Commerce API) ──► [Catalog DB]
+                                                                                                │
+[Render Grid] ◄── (Hydrate Cards) ◄── [200 OK: Product[] JSON] ◄────────────────────────────────┘</code></pre>
+
+    <h3>Mapping Matrix: API Sequence vs UI States</h3>
+    <ul>
+      <li><strong>Request Trigger:</strong> Screen mount (initial catalog load), tapping a category chip (<code>onFilterSelect</code>), or tapping the circular <code>+</code> quick-add button (<code>POST /cart/items</code>).</li>
+      <li><strong>In-Flight State:</strong> Shimmering skeleton placeholders for the 2-column grid cards; micro-spinner inside the <code>+</code> button during add-to-cart mutation (<code>isAdding: true</code>).</li>
+      <li><strong>Success State:</strong> Smooth grid re-render on filter change; toast confirmation or badge increment on the floating shopping bag icon (<code>status: 200</code>).</li>
+      <li><strong>Failure / Edge Case:</strong> Empty state illustration if a filter yields zero items; non-blocking error banner with retry action on network timeout (<code>status: 4xx / 5xx</code>).</li>
+    </ul>
+
+    <!-- 3. User Flow Standard Specifications -->
+    <h2>3. User Flow Standard Specifications</h2>
+    <p>The storefront home screen acts as the primary discovery hub, routing users to search, product details, or instant cart addition.</p>
+
+    <h3>Standard Flowchart Symbols & Syntax</h3>
+    <ul>
+      <li><strong>Oval / Rounded Pill (<code>Start / End</code>):</strong> Entry into the storefront (<code>App Launch / Home Tab</code>) or terminal checkout action.</li>
+      <li><strong>Rectangle (<code>Screen / View</code>):</strong> Distinct UI views (<code>Glow Glass Storefront</code>, <code>Product Detail View</code>, <code>Cart Drawer</code>).</li>
+      <li><strong>Diamond (<code>Decision Point</code>):</strong> User interaction branching (<code>Tap Card vs. Tap "+" CTA?</code>).</li>
+      <li><strong>Parallelogram (<code>Data Input / Query</code>):</strong> Search keyword query or active category filter parameters.</li>
+      <li><strong>Arrow (<code>User Action / Transition</code>):</strong> Tap gestures, horizontal chip scrolling, or vertical grid scrolling.</li>
+    </ul>
+
+    <h3>Glow Glass Storefront Flow Architecture</h3>
+    <pre><code>( Launch Glow Glass )
+         │
+         ▼
+[ Storefront Home Screen ] ────► ( Tap Search Icon ) ────► / Enter Search Query /
+         │                                                           │
+         ├──► ( Tap Category Chip ) ──► [ Filtered Product Grid ] ◄──┘
+         │                                         │
+         ▼                                         ▼
+[ 2-Column Product Card ] ────────────► ◇ Interaction Type? ◇
+                                         /                 \
+                        (Tap Card Body) /                   \ (Tap "+" Button)
+                                       ▼                     ▼
+                          [ Product Detail Screen ]   [ POST /cart/items ]
+                                                             │
+                                                             ▼
+                                                [ Update Floating Bag Icon ]</code></pre>
+
+    <!-- 4. Design System Architecture & Variables -->
+    <h2>4. Design System Architecture & Variables</h2>
+    <p>The visual aesthetic relies on warm neutral cosmetics-inspired tones paired with high-contrast obsidian accents, structured via a <strong>Two-Tier Design Token System</strong>.</p>
+
+    <div class="pipeline-flow">
+      [ Primitive Palette ] &rarr; [ Semantic Design Token ] &rarr; [ Component Property ]
+    </div>
+
+    <h3>Variable Naming Standards</h3>
+    <h4>1. Color Tokens (Extracted from Screen)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Semantic Token</th>
+          <th>Primitive Reference</th>
+          <th>Hex Value</th>
+          <th>UI Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>color/bg/canvas</code></td>
+          <td><code>sand/100</code></td>
+          <td><span class="swatch" style="background:#F4F1EA;"></span><code>#F4F1EA</code></td>
+          <td>Main screen viewport background</td>
+        </tr>
+        <tr>
+          <td><code>color/bg/card</code></td>
+          <td><code>sand/200</code></td>
+          <td><span class="swatch" style="background:#E8E2D5;"></span><code>#E8E2D5</code></td>
+          <td>Product card container surface</td>
+        </tr>
+        <tr>
+          <td><code>color/bg/surface</code></td>
+          <td><code>neutral/0</code></td>
+          <td><span class="swatch" style="background:#FFFFFF;"></span><code>#FFFFFF</code></td>
+          <td>Product image frame & inactive filter chips</td>
+        </tr>
+        <tr>
+          <td><code>color/brand/ink</code></td>
+          <td><code>obsidian/900</code></td>
+          <td><span class="swatch" style="background:#161616;"></span><code>#161616</code></td>
+          <td>Active pill, <code>+</code> CTA button, floating nav dock</td>
+        </tr>
+        <tr>
+          <td><code>color/text/primary</code></td>
+          <td><code>obsidian/900</code></td>
+          <td><span class="swatch" style="background:#161616;"></span><code>#161616</code></td>
+          <td>Header title, hero heading, product title, price</td>
+        </tr>
+        <tr>
+          <td><code>color/text/muted</code></td>
+          <td><code>stone/500</code></td>
+          <td><span class="swatch" style="background:#7A756D;"></span><code>#7A756D</code></td>
+          <td>Product subtitle (<code>maybelline &middot; bronzer</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>2. Spacing & Radius Tokens (8-Point Grid)</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Token Name</th>
+          <th>Value (px)</th>
+          <th>Rem Equivalent</th>
+          <th>Component Usage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>spacing/xs</code></td>
+          <td>4px</td>
+          <td>0.25rem</td>
+          <td>Title-to-subtitle vertical gap inside card</td>
+        </tr>
+        <tr>
+          <td><code>spacing/sm</code></td>
+          <td>8px</td>
+          <td>0.5rem</td>
+          <td>Horizontal gap between category filter chips</td>
+        </tr>
+        <tr>
+          <td><code>spacing/md</code></td>
+          <td>12px / 16px</td>
+          <td>0.75rem / 1.0rem</td>
+          <td>Grid column gutter (12px) & card internal padding (14px–16px)</td>
+        </tr>
+        <tr>
+          <td><code>spacing/lg</code></td>
+          <td>20px</td>
+          <td>1.25rem</td>
+          <td>Screen horizontal safe margins</td>
+        </tr>
+        <tr>
+          <td><code>radius/card</code></td>
+          <td>18px</td>
+          <td>1.125rem</td>
+          <td>Product card outer corner radius (<code>12px</code> for inner image box)</td>
+        </tr>
+        <tr>
+          <td><code>radius/pill</code></td>
+          <td>9999px</td>
+          <td>Full</td>
+          <td>Filter chips, quick-add <code>+</code> button, floating bottom nav</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. Auto-Layout to Flexbox & Flutter Mapping -->
+    <h2>5. Component Layout to Flexbox & Flutter Mapping</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>UI Component & Figma Layout</th>
+          <th>CSS Flexbox / Grid Equivalent</th>
+          <th>Flutter Equivalent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Top App Bar</strong> (Horizontal, Space-Between)</td>
+          <td><code>display: flex; justify-content: space-between; align-items: center;</code></td>
+          <td><code>Row(mainAxisAlignment: MainAxisAlignment.spaceBetween)</code></td>
+        </tr>
+        <tr>
+          <td><strong>Filter Chip Strip</strong> (Horizontal Scroll, Hug)</td>
+          <td><code>display: flex; gap: 8px; overflow-x: auto; white-space: nowrap;</code></td>
+          <td><code>SingleChildScrollView(scrollDirection: Axis.horizontal)</code></td>
+        </tr>
+        <tr>
+          <td><strong>Product Catalog</strong> (2-Column Equal Grid)</td>
+          <td><code>display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;</code></td>
+          <td><code>GridView.builder(crossAxisCount: 2, crossAxisSpacing: 12)</code></td>
+        </tr>
+        <tr>
+          <td><strong>Product Card</strong> (Vertical Stack, Center Top)</td>
+          <td><code>display: flex; flex-direction: column; align-items: center;</code></td>
+          <td><code>Column(crossAxisAlignment: CrossAxisAlignment.center)</code></td>
+        </tr>
+        <tr>
+          <td><strong>Card Footer Row</strong> (Price Left, CTA Right)</td>
+          <td><code>display: flex; justify-content: space-between; width: 100%;</code></td>
+          <td><code>Row(mainAxisAlignment: MainAxisAlignment.spaceBetween)</code></td>
+        </tr>
+        <tr>
+          <td><strong>Floating Bottom Nav</strong> (Fixed Overlay Pill)</td>
+          <td><code>position: fixed; bottom: 20px; left: 20px; right: 20px;</code></td>
+          <td><code>Stack + Positioned(bottom: 20, left: 20, right: 20)</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 6. Developer Handover Protocol & Specs -->
+    <h2>6. Developer Handover Protocol & QA Specs</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" checked> <strong>Text Truncation & Overflow:</strong> Product titles clamp at 2 lines with trailing ellipsis (e.g., <code>Maybelline Face Studio Master Hi-Light Light Bo...</code>) to preserve uniform card heights.</li>
+      <li><input type="checkbox" checked> <strong>Bottom Scroll Clearance:</strong> Add <code>padding-bottom: 96px</code> to the product grid container so bottom-row prices and <code>+</code> buttons are not obscured by the floating navigation bar.</li>
+      <li><input type="checkbox" checked> <strong>Interactive Chip Behavior:</strong> Tapping an inactive chip activates it; tapping the <code>&times;</code> icon removes/resets that category filter back to <code>All</code>.</li>
+      <li><input type="checkbox" checked> <strong>Asset Exporting:</strong> Export UI icons (hamburger, bell, search, close, plus, home, heart, bag, profile) as <code>24&times;24px</code> stroke SVGs. Product thumbnails require transparent or <code>#FFFFFF</code> square aspect-ratio crops (<code>1:1</code>).</li>
+      <li><input type="checkbox" checked> <strong>Copy & Content QA Note:</strong> Hero headline currently reads <em>"Glow Up with Maybeline"</em>—confirm with product copywriting whether to standardize spelling to <em>"Maybelline"</em> before production release.</li>
+    </ul>
+
+    <h3>Sample Developer Implementation Code (CSS / Tokens Output)</h3>
+    <pre><code>/* Component: Glow Glass Product Card & Floating Nav */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 16px 20px 96px; /* Extra bottom padding for floating nav clearance */
+  background-color: var(--color-bg-canvas); /* #F4F1EA */
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-bg-card);   /* #E8E2D5 */
+  border-radius: var(--radius-card);        /* 18px */
+  padding: 14px;
+  gap: 10px;
+}
+
+.product-title {
+  color: var(--color-text-primary);
+  font-size: 0.875rem;                      /* 14px */
+  font-weight: 500;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-meta {
+  color: var(--color-text-muted);           /* #7A756D */
+  font-size: 0.75rem;                       /* 12px */
+  text-transform: lowercase;
+}
+
+.product-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-bg-surface); /* #FFFFFF */
+  border-radius: 12px;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.btn-quick-add {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-ink); /* #161616 */
+  color: #FFFFFF;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.floating-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  height: 60px;
+  background-color: var(--color-brand-ink); /* #161616 */
+  border-radius: var(--radius-pill);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}</code></pre>
+
+  </div>
+
+</body>
+</html>
